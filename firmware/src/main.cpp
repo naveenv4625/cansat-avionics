@@ -3,16 +3,13 @@
 #include <Adafruit_Sensor.h>
 #include "Adafruit_BMP3XX.h"
 #include <Adafruit_LSM6DSOX.h>
+#include "accel_cal.h"
 
 Adafruit_BMP3XX bmp;
 Adafruit_LSM6DSOX sox;
 
 float calibrated_hPa = 0;
 
-// 6-position calibration, 2026-10-10 (see docs/tests/02-accelerometer-calibration.md)
-const float ACCEL_OFFSET_X = -0.0126, ACCEL_SCALE_X = 1.0061;
-const float ACCEL_OFFSET_Y = -0.0677, ACCEL_SCALE_Y = 1.0057;
-const float ACCEL_OFFSET_Z =  0.1393, ACCEL_SCALE_Z = 1.0026;
 float gyroX = 0, gyroY = 0, gyroZ = 0;
 
 void calibrateBMP388() {

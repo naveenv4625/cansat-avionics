@@ -2,6 +2,7 @@
 #include <Wire.h>
 #include <Adafruit_Sensor.h>
 #include <Adafruit_LSM6DSOX.h>
+#include "accel_cal.h"
 
 Adafruit_LSM6DSOX sox;
 
@@ -43,17 +44,24 @@ void setup() {
                 return;
             }
 
-            sum1 += accel.acceleration.x;
-            sum2 += accel.acceleration.y;
-            sum3 += accel.acceleration.z;
-
+            float x = accel.acceleration.x;
+            float y = accel.acceleration.y;
+            float z = accel.acceleration.z;
+            #ifdef VERIFY_MODE
+            x = (x - ACCEL_OFFSET_X) / ACCEL_SCALE_X;
+            y = (y - ACCEL_OFFSET_Y) / ACCEL_SCALE_Y;
+            z = (z - ACCEL_OFFSET_Z) / ACCEL_SCALE_Z;
+            #endif
+            sum1 += x;  sum2 += y;  sum3 += z;
             
             delay(10);    
         }
     Serial.println("Board facing up values:");
-    Serial.print(sum1 / samples);
-    Serial.print(","); Serial.print(sum2 / samples);
-    Serial.print(","); Serial.println(sum3 / samples);
+    Serial.print(sum1 / samples, 4);
+    Serial.print(","); Serial.print(sum2 / samples, 4);
+    Serial.print(","); Serial.println(sum3 / samples, 4);
+    float mag = sqrt((sum1 / samples)*(sum1 / samples) + (sum2 / samples)*(sum2 / samples) + (sum3 / samples)*(sum3 / samples));
+    Serial.print("Magnitude: "); Serial.println(mag, 4); 
 
     Serial.println("Place the sensor facing down (-Z up) on a flat surface press enter when ready");
     while (Serial.available() == 0) {}            
@@ -71,17 +79,24 @@ void setup() {
                 return;
             }
 
-            sum4 += accel.acceleration.x;
-            sum5 += accel.acceleration.y;
-            sum6 += accel.acceleration.z;
-
+            float x = accel.acceleration.x;
+            float y = accel.acceleration.y;
+            float z = accel.acceleration.z;
+            #ifdef VERIFY_MODE
+            x = (x - ACCEL_OFFSET_X) / ACCEL_SCALE_X;
+            y = (y - ACCEL_OFFSET_Y) / ACCEL_SCALE_Y;
+            z = (z - ACCEL_OFFSET_Z) / ACCEL_SCALE_Z;
+            #endif
+            sum4 += x;  sum5 += y;  sum6 += z;
             
             delay(10);    
         }
         Serial.println("Board facing down values:");
-        Serial.print(sum4 / samples);
-        Serial.print(","); Serial.print(sum5 / samples);
-        Serial.print(","); Serial.println(sum6 / samples);
+        Serial.print(sum4 / samples, 4);
+        Serial.print(","); Serial.print(sum5 / samples, 4);
+        Serial.print(","); Serial.println(sum6 / samples, 4);
+        mag = sqrt((sum4 / samples)*(sum4 / samples) + (sum5 / samples)*(sum5 / samples) + (sum6 / samples)*(sum6 / samples));
+        Serial.print("Magnitude: "); Serial.println(mag, 4); 
     
     float zUp   = sum3 / samples;
     float zDown = sum6 / samples;
@@ -106,17 +121,24 @@ void setup() {
                 return;
             }
 
-            sum1 += accel.acceleration.x;
-            sum2 += accel.acceleration.y;
-            sum3 += accel.acceleration.z;
-
+            float x = accel.acceleration.x;
+            float y = accel.acceleration.y;
+            float z = accel.acceleration.z;
+            #ifdef VERIFY_MODE
+            x = (x - ACCEL_OFFSET_X) / ACCEL_SCALE_X;
+            y = (y - ACCEL_OFFSET_Y) / ACCEL_SCALE_Y;
+            z = (z - ACCEL_OFFSET_Z) / ACCEL_SCALE_Z;
+            #endif
+            sum1 += x;  sum2 += y;  sum3 += z;
             
             delay(10);    
         }
     Serial.println("X facing up values:");
-    Serial.print(sum1 / samples);
-    Serial.print(","); Serial.print(sum2 / samples);
-    Serial.print(","); Serial.println(sum3 / samples);
+    Serial.print(sum1 / samples, 4);
+    Serial.print(","); Serial.print(sum2 / samples, 4);
+    Serial.print(","); Serial.println(sum3 / samples, 4);
+    mag = sqrt((sum1 / samples)*(sum1 / samples) + (sum2 / samples)*(sum2 / samples) + (sum3 / samples)*(sum3 / samples));
+    Serial.print("Magnitude: "); Serial.println(mag, 4); 
 
     Serial.println("Place the X axis facing down (-X up) on a flat surface press enter when ready");
     while (Serial.available() == 0) {}            
@@ -134,18 +156,25 @@ void setup() {
                 return;
             }
 
-            sum4 += accel.acceleration.x;
-            sum5 += accel.acceleration.y;
-            sum6 += accel.acceleration.z;
-
+            float x = accel.acceleration.x;
+            float y = accel.acceleration.y;
+            float z = accel.acceleration.z;
+            #ifdef VERIFY_MODE
+            x = (x - ACCEL_OFFSET_X) / ACCEL_SCALE_X;
+            y = (y - ACCEL_OFFSET_Y) / ACCEL_SCALE_Y;
+            z = (z - ACCEL_OFFSET_Z) / ACCEL_SCALE_Z;
+            #endif
+            sum4 += x;  sum5 += y;  sum6 += z;
             
             delay(10);    
         }
         Serial.println("X facing down values:");
-        Serial.print(sum4 / samples);
-        Serial.print(","); Serial.print(sum5 / samples);
-        Serial.print(","); Serial.println(sum6 / samples);
-
+        Serial.print(sum4 / samples, 4);
+        Serial.print(","); Serial.print(sum5 / samples, 4);
+        Serial.print(","); Serial.println(sum6 / samples, 4);
+        mag = sqrt((sum4 / samples)*(sum4 / samples) + (sum5 / samples)*(sum5 / samples) + (sum6 / samples)*(sum6 / samples));
+        Serial.print("Magnitude: "); Serial.println(mag, 4); 
+        
     float xUp   = sum1 / samples;
     float xDown = sum4 / samples;
     Serial.print("X offset: "); Serial.println((xUp + xDown) / 2, 4);
@@ -169,17 +198,24 @@ void setup() {
                 return;
             }
 
-            sum1 += accel.acceleration.x;
-            sum2 += accel.acceleration.y;
-            sum3 += accel.acceleration.z;
-
+            float x = accel.acceleration.x;
+            float y = accel.acceleration.y;
+            float z = accel.acceleration.z;
+            #ifdef VERIFY_MODE
+            x = (x - ACCEL_OFFSET_X) / ACCEL_SCALE_X;
+            y = (y - ACCEL_OFFSET_Y) / ACCEL_SCALE_Y;
+            z = (z - ACCEL_OFFSET_Z) / ACCEL_SCALE_Z;
+            #endif
+            sum1 += x;  sum2 += y;  sum3 += z;
             
             delay(10);    
         }
     Serial.println("Y facing up values:");
-    Serial.print(sum1 / samples);
-    Serial.print(","); Serial.print(sum2 / samples);
-    Serial.print(","); Serial.println(sum3 / samples);
+    Serial.print(sum1 / samples, 4);
+    Serial.print(","); Serial.print(sum2 / samples, 4);
+    Serial.print(","); Serial.println(sum3 / samples, 4);
+    mag = sqrt((sum1 / samples)*(sum1 / samples) + (sum2 / samples)*(sum2 / samples) + (sum3 / samples)*(sum3 / samples));
+    Serial.print("Magnitude: "); Serial.println(mag, 4); 
 
     Serial.println("Place the Y axis facing down (-Y up) on a flat surface press enter when ready");
     while (Serial.available() == 0) {}            
@@ -197,17 +233,24 @@ void setup() {
                 return;
             }
 
-            sum4 += accel.acceleration.x;
-            sum5 += accel.acceleration.y;
-            sum6 += accel.acceleration.z;
+            float x = accel.acceleration.x;
+            float y = accel.acceleration.y;
+            float z = accel.acceleration.z;
+            #ifdef VERIFY_MODE
+            x = (x - ACCEL_OFFSET_X) / ACCEL_SCALE_X;
+            y = (y - ACCEL_OFFSET_Y) / ACCEL_SCALE_Y;
+            z = (z - ACCEL_OFFSET_Z) / ACCEL_SCALE_Z;
+            #endif
+            sum4 += x;  sum5 += y;  sum6 += z;
 
-            
             delay(10);    
         }
         Serial.println("Y facing down values:");
-        Serial.print(sum4 / samples);
-        Serial.print(","); Serial.print(sum5 / samples);
-        Serial.print(","); Serial.println(sum6 / samples);
+        Serial.print(sum4 / samples, 4);
+        Serial.print(","); Serial.print(sum5 / samples, 4);
+        Serial.print(","); Serial.println(sum6 / samples, 4);
+        mag = sqrt((sum4 / samples)*(sum4 / samples) + (sum5 / samples)*(sum5 / samples) + (sum6 / samples)*(sum6 / samples));
+        Serial.print("Magnitude: "); Serial.println(mag, 4); 
 
     float yUp   = sum2 / samples;
     float yDown = sum5 / samples;

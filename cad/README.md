@@ -1,0 +1,45 @@
+# CAD
+
+Mechanical design of the CanSat, made in SolidWorks.
+
+**Status:** work in progress, first draft (2026-12-27)
+
+## Contents
+
+| File | What it is |
+|---|---|
+| `stacked_feather+lora.SLDASM` | ESP32-S3 Feather and LoRa FeatherWing, joined with stacking headers |
+| `Cansat_shell.SLDPRT` | The can's shell: one-piece bottom and walls, with internal rails for the sled (first draft; top cap to come) |
+| `12_pin_modified_stacking_header.SLDPRT`, `16_pin_modified_stacking_header.SLDPRT` | 12- and 16-pin Feather stacking headers (modified from KiCad models, see below) |
+| `Male_header_12-pin.step`, `Male_header_16-pin.step` | Male headers on the LoRa wing (KiCad models) |
+| `5323_Feather_ESP32-S3.step`, `3229_Radio_FeatherWing_(stand-in_for_3231_LoRa).step` | Board models from Adafruit's CAD library |
+
+## Opening the files
+
+- Open `stacked_feather+lora.SLDASM` or `Cansat_shell.SLDPRT` in SolidWorks. Every file the assembly uses is in this folder (collected with Pack and Go); the Adafruit and KiCad models are linked as STEP files.
+- SolidWorks files open only in the same version or newer. STEP exports for other CAD programs will go in `exports/`.
+
+## Key dimensions
+
+| | Value |
+|---|---|
+| Rocket body tube | BT-80, inside diameter 64.97 mm (2.558 in) |
+| Can outside diameter | 63.0 mm (about 2 mm clearance) |
+| Wall | 1.6 mm |
+| Rails | Two pairs of ribs: 1.6 mm thick, 2.0 mm tall, 3.4 mm channel for a 3 mm sled plate |
+| Feather-to-wing gap | About 11 mm (8.5 mm socket + 2.5 mm male-header spacer) |
+
+Full requirements: [`docs/cansat-requirements.md`](../docs/cansat-requirements.md)
+
+## Third-party models and licenses
+
+My own files here (the can, sled, top cap and assemblies) are under the repository's MIT license.
+The third-party models keep their own licenses; full details and license text are in
+[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+
+- **Adafruit CAD Parts** ([github.com/adafruit/Adafruit_CAD_Parts](https://github.com/adafruit/Adafruit_CAD_Parts)):
+  board models, MIT License, Copyright (c) 2016 Adafruit Industries.
+- **KiCad 3D models** ([github.com/KiCad/kicad-packages3D](https://github.com/KiCad/kicad-packages3D)):
+  male headers (by kicad StepUp) and the stacking headers, which are modified from
+  pin-socket models by Terje Io. CC-BY-SA 4.0; the modified stacking headers are shared
+  under CC-BY-SA 4.0 too.
