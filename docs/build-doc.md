@@ -2,6 +2,36 @@
 
 Newest entries at the top.
 
+## 2026-12-25 to 2026-12-27: Requirements and first CAD
+
+- Restarted the project over winter break. Target: flight-ready by 2027-01-12, aiming
+  for the Michigan Team-1 launch on 2027-01-16 (alternate 01-23).
+- Worked out the deployment design: the CanSat ejects from the rocket at apogee, pushed
+  out by the motor's ejection charge, and comes down under its own parachute. So it
+  needs its own shell, must slide out of the tube freely, and needs a buzzer to be
+  found (no GPS).
+- Wrote a [requirements document](cansat-requirements.md): 33 requirements, each with a
+  rationale and how it will be verified (test, analysis, inspection or demonstration).
+- Started the CAD in SolidWorks:
+  - Imported Adafruit's STEP models of the boards.
+  - Made stacking-header models by modifying KiCad's pin-socket models: used FeatureWorks
+    to recover editable features, extended the socket body to 8.5 mm and added long tails.
+  - Built the Feather + LoRa FeatherWing stack assembly. The boards sit about 11 mm apart
+    (8.5 mm socket + 2.5 mm male-header spacer).
+  - First draft of the can's cup: 63.0 mm outside diameter for about 2 mm clearance in
+    the BT-80 tube (64.97 mm inside), 1.6 mm walls, one-piece bottom and walls (a
+    removable top cap will close it), and internal rails for the electronics sled (pairs of ribs:
+    1.6 mm thick, 2 mm tall, 3.4 mm channel).
+
+![Feather + LoRa stack](images/2026-12-28_stacked-feather-lora.JPG)
+![CanSat shell, first draft](images/2026-12-28_Cansat-shell-first-draft.JPG)
+
+**Next:** Design the sled (plate + foot), place the electronics, check for interference,
+set the can length, add the wall features (vents, buzzer holes, switch opening) and check
+the mass.
+
+---
+
 ## 2026-10-13: Accelerometer calibration verified (Test 02 complete)
  
 - Averaged the run 1 and run 2 calibration constants and moved them into a shared

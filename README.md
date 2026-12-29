@@ -16,11 +16,14 @@ Design, build, and recover a telemetry payload that logs atmospheric and inertia
 - [ ] Transmit live altitude, temperature, and battery voltage to a ground station at ≥ 1 Hz
 - [ ] Detect flight states (pad → ascent → descent → landed) from live sensor data
 - [ ] Log all flight data to an onboard microSD card as a backup to the radio link
+- [ ] Eject from the rocket at apogee and descend under its own parachute
 
 **Secondary objectives**
-- [ ] Auto-calibrate ground-level altitude on startup
+- [x] Auto-calibrate ground-level altitude on startup
 - [ ] Record 6-axis IMU data during flight
 - [ ] Sound a recovery buzzer after landing is confirmed
+
+Detailed requirements and how each is verified: [docs/cansat-requirements.md](docs/cansat-requirements.md)
 ---
  
 ## Hardware
@@ -110,3 +113,10 @@ Progress photos and notes: [docs/build-log.md](docs/build-log.md)
 - [ ] Ground tests (elevator / drop test / data replay)
 - [ ] Payload sled CAD + OpenRocket simulation
 - [ ] Rocket flight
+
+## License
+My code, documentation and CAD are released under the [MIT License](LICENSE).
+Third-party CAD models keep their own licenses: see [cad/THIRD_PARTY_LICENSES.md](cad/THIRD_PARTY_LICENSES.md).
+
+Product names (Adafruit, Feather, STEMMA QT, Estes, SolidWorks) are trademarks of their
+owners; this project is not affiliated with or endorsed by them.
