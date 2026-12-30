@@ -12,6 +12,11 @@ Source: https://github.com/adafruit/Adafruit_CAD_Parts
 Used (unmodified):
 - `5323_Feather_ESP32-S3.step`: 5323 Feather ESP32-S3
 - `3229_Radio_FeatherWing_(stand-in_for_3231_LoRa).step`: 3229 Radio FeatherWing, used as a stand-in for the 3231 RFM95W LoRa FeatherWing (same board outline)
+- `3966_BMP388_QT.step`: 3966 BMP388
+- `4517_LSM6DSOX-LIS3MDL_(stand-in_for_4438).step`: 4517 LSM6DSOX+LIS3MDL, used as a stand-in for the 4438 LSM6DSOX (same board outline)
+- `3898_400mAh_LiPo.step`: 3898 400 mAh LiPo battery
+- `1739_Large_Piezo_Buzzer.step`: 1739 piezo buzzer
+- `805_Slide_Switch.step`: 805 slide switch
 
 ```
 MIT License

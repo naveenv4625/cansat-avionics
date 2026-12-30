@@ -2,6 +2,40 @@
 
 Newest entries at the top.
 
+## 2026-12-29: Sled, SD board model and full assembly
+ 
+- Modeled the microSD breakout (`sd_board.SLDPRT`) from the dimensions in Adafruit's
+  open-source PCB files: 31.75 × 25.4 mm board, four 2.2 mm mounting holes on a 20.32 mm
+  square (M2 screws; M2.5 won't fit) and 8 pin holes at 2.54 mm spacing.
+- Designed the electronics sled (`sled.SLDPRT`): a 3 mm plate that slides into the can's
+  rails and splits it into two sides.
+- Placed the electronics on the sled (`sled_assembly.SLDASM`):
+  - Feather side: the Feather + LoRa FeatherWing stack and the buzzer.
+  - Sensor side: the LiPo in a cradle, the BMP388, the LSM6DSOX and the SD board.
+- Put the sled into the can in the full assembly (`CanSat_full.SLDASM`).
+- The first layout had the Feather stack lying across the can. Near the round wall there
+  isn't enough height for the 22 mm stack, so it hit the wall. Turned it lengthwise,
+  where there's about 26 mm of room.
+- Wiring plan:
+  - The two sensors are chained with STEMMA QT cables. The Feather's own STEMMA QT port
+    sits under the radio wing, so the chain connects through a cut STEMMA QT cable
+    soldered to the Feather's SDA, SCL, 3V and GND pins.
+  - SD board on SPI (SCK, MO, MI, with CS on pin 5), powered from 3V through its onboard
+    regulator.
+  - Buzzer on pin 12; power switch between EN and GND.
+  - The LiPo's lead is only 25 mm, so the battery sits next to the Feather's battery
+    plug or gets a short extension.
+  - Wires cross the plate through two slots: one under the Feather for the sensor and
+    SD wires, and one at the battery end for the battery plug.
+- Launch planning: targeting the Michigan Team-1 launch at Birch Run on 2027-01-16
+  (alternate 01-23). Flyers need a Tripoli or NAR membership.
+ 
+**Next:** Finish the sled layout (room for the battery plug, clearance for the sensor
+cables, switch placement), add the mounting posts, wire slots and zip-tie slots, then
+design the top cap and print a test ring to check the fit in the tube.
+ 
+---
+
 ## 2026-12-25 to 2026-12-27: Requirements and first CAD
 
 - Restarted the project over winter break. Target: flight-ready by 2027-01-12, aiming

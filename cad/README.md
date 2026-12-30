@@ -8,15 +8,19 @@ Mechanical design of the CanSat, made in SolidWorks.
 
 | File | What it is |
 |---|---|
+| `CanSat_full.SLDASM` | Full assembly: the sled with all electronics inside the can |
+| `sled_assembly.SLDASM` | The sled with the electronics mounted on it |
+| `sled.SLDPRT` | Electronics sled: a plate that slides into the can's rails, with the Feather side and the sensor side |
+| `sd_board.SLDPRT` | MicroSD breakout board+ (simplified model, drawn from the dimensions in Adafruit's open-source PCB files) |
 | `stacked_feather+lora.SLDASM` | ESP32-S3 Feather and LoRa FeatherWing, joined with stacking headers |
 | `Cansat_shell.SLDPRT` | The can's shell: one-piece bottom and walls, with internal rails for the sled (first draft; top cap to come) |
 | `12_pin_modified_stacking_header.SLDPRT`, `16_pin_modified_stacking_header.SLDPRT` | 12- and 16-pin Feather stacking headers (modified from KiCad models, see below) |
 | `Male_header_12-pin.step`, `Male_header_16-pin.step` | Male headers on the LoRa wing (KiCad models) |
-| `5323_Feather_ESP32-S3.step`, `3229_Radio_FeatherWing_(stand-in_for_3231_LoRa).step` | Board models from Adafruit's CAD library |
+| `5323_Feather_ESP32-S3.step`, `3229_Radio_FeatherWing_(stand-in_for_3231_LoRa).step`, `3966_BMP388_QT.step`, `4517_LSM6DSOX-LIS3MDL_(stand-in_for_4438).step`, `3898_400mAh_LiPo.step`, `1739_Large_Piezo_Buzzer.step`, `805_Slide_Switch.step` | Part models from Adafruit's CAD library |
 
 ## Opening the files
 
-- Open `stacked_feather+lora.SLDASM` or `Cansat_shell.SLDPRT` in SolidWorks. Every file the assembly uses is in this folder (collected with Pack and Go); the Adafruit and KiCad models are linked as STEP files.
+- Open `CanSat_full.SLDASM` in SolidWorks to see everything together. Every file the assembly uses is in this folder (collected with Pack and Go); the Adafruit and KiCad models are linked as STEP files.
 - SolidWorks files open only in the same version or newer. STEP exports for other CAD programs will go in `exports/`.
 
 ## Key dimensions
