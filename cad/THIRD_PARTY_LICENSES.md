@@ -17,6 +17,7 @@ Used (unmodified):
 - `3898_400mAh_LiPo.step`: 3898 400 mAh LiPo battery
 - `1739_Large_Piezo_Buzzer.step`: 1739 piezo buzzer
 - `805_Slide_Switch.step`: 805 slide switch
+- `*.step.SLDPRT` files: SolidWorks parts generated when importing the STEP models above (one per board or component), same license
 
 ```
 MIT License

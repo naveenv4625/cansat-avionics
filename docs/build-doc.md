@@ -2,6 +2,47 @@
 
 Newest entries at the top.
 
+## 2026-12-30 to 2026-12-31: Mounting posts and fasteners
+
+- Standardised on M2 screws with heat-set inserts for everything. The SD board's 2.2 mm
+  holes only take M2, and an M2 screw also holds the Feather's 2.5 mm holes: the clamping
+  force holds the board, and it could shift at most 0.25 mm.
+- Finished a first draft of the placement of every component on the sled.
+- Added mounting posts for every component on the sled:
+  - 6.5 mm outside diameter, 3.2 mm holes for the inserts (about 1.5 mm of plastic
+    around each insert).
+  - Feather posts 6 mm tall; SD board, BMP388, LSM6DSOX and buzzer posts 3 mm tall.
+  - Blind holes measured from the top of each post (5 mm for the 4 mm inserts,
+    6.5–7 mm for the 6 mm inserts), leaving at least 1 mm of plate underneath. Parts on
+    the other side of the plate don't have to line up with the posts, as long as two
+    posts aren't directly opposite each other.
+- Feather + LoRa stack mounting: at the USB end, two M2 × 18 mm screws go through the
+  whole stack (wing → 11 mm spacer → Feather) into 6 mm inserts. The antenna-end holes
+  don't line up between the two boards, so that end uses short screws through the
+  Feather only. Modeled the 11 mm M2 spacers that sit between the two boards and added
+  them to the stack assembly.
+- The buzzer's mounting tabs are 3.5 mm thick, so it needs M2 × 8 mm screws instead of
+  M2 × 6 mm to grip the full insert.
+- Decided how the top cap attaches: four M2 × 6 mm socket-head screws in counterbores,
+  into heat-set inserts in bosses at the cup's rim. The cap is thickened to about 4 mm
+  at the screws so there's enough plastic under each head. The parachute opening load
+  is roughly 30 N, about 7–8 N per screw.
+- Modeled the power switch mount: the switch sits flush in a pocket in a thickened pad
+  at the top edge of the sled, with an opening below it for the pins and wires. The
+  lever points toward the cap and slides across the can, so launch and landing loads
+  (which act along the can) can't push it to off.
+- Fastener list: 18 M2 × 4 mm and 2 M2 × 6 mm heat-set inserts; 14 M2 × 6 mm,
+  4 M2 × 8 mm and 2 M2 × 18 mm screws; 2 × 11 mm spacers.
+- Rocket: the can needs a BT-80 tube (64.97 mm inside). The Estes Pro Series II
+  Super Big Bertha uses a BT-80 tube with a 29 mm motor mount and is the one I am looking 
+  at.
+
+**Next:** Model the top cap, battery cradle and clamp bar, wire slots and zip-tie
+holes; run Interference Detection; print an insert test piece and a test ring
+to check the fit in the tube.
+
+---
+
 ## 2026-12-29: Sled, SD board model and full assembly
  
 - Modeled the microSD breakout (`sd_board.SLDPRT`) from the dimensions in Adafruit's

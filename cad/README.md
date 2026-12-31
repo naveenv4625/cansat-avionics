@@ -13,6 +13,8 @@ Mechanical design of the CanSat, made in SolidWorks.
 | `sled.SLDPRT` | Electronics sled: a plate that slides into the can's rails, with the Feather side and the sensor side |
 | `sd_board.SLDPRT` | MicroSD breakout board+ (simplified model, drawn from the dimensions in Adafruit's open-source PCB files) |
 | `stacked_feather+lora.SLDASM` | ESP32-S3 Feather and LoRa FeatherWing, joined with stacking headers |
+| `11mm_M2_spacer.SLDPRT` | 11 mm spacer between the Feather and the LoRa wing at the USB end (2.4 mm hole for M2 screws) |
+| `*.step.SLDPRT` (e.g. `Board_1.step.SLDPRT`, `10K_2.step.SLDPRT`) | Parts SolidWorks created when importing the Adafruit STEP models, one per board or component; the assemblies need them |
 | `Cansat_shell.SLDPRT` | The can's shell: one-piece bottom and walls, with internal rails for the sled (first draft; top cap to come) |
 | `12_pin_modified_stacking_header.SLDPRT`, `16_pin_modified_stacking_header.SLDPRT` | 12- and 16-pin Feather stacking headers (modified from KiCad models, see below) |
 | `Male_header_12-pin.step`, `Male_header_16-pin.step` | Male headers on the LoRa wing (KiCad models) |
