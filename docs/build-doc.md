@@ -2,6 +2,18 @@
 
 Newest entries at the top.
 
+## 2027-01-01: Battery bay and clamp
+
+- Added the battery bay to the sled and modeled the clamp that holds the LiPo down
+  (`battery_clamp.SLDPRT`). The clamp is a flat bar across the battery's width, screwed
+  onto two posts on the sled with M2 × 8 mm screws.
+
+**Next:** Leave room for foam above and below the battery; model the top cap, wire
+slots and zip-tie holes; run Interference Detection; print an insert test piece and a
+test ring to check the fit in the tube.
+
+---
+
 ## 2026-12-30 to 2026-12-31: Mounting posts and fasteners
 
 - Standardised on M2 screws with heat-set inserts for everything. The SD board's 2.2 mm
