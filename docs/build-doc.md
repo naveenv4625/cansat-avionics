@@ -2,15 +2,28 @@
 
 Newest entries at the top.
 
-## 2027-01-01: Battery bay and clamp
+## 2027-01-01: First complete CAD of the CanSat
+
+![Exploded view of the complete CanSat CAD](images/2027-01-01_cansat-exploded.jpg)
 
 - Added the battery bay to the sled and modeled the clamp that holds the LiPo down
   (`battery_clamp.SLDPRT`). The clamp is a flat bar across the battery's width, screwed
   onto two posts on the sled with M2 × 8 mm screws.
+- Added the wire slots through the sled: one under the Feather's antenna end for the
+  sensor and SD card wires, and one at the battery-plug corner for the battery lead.
+- Changed the insert holes in the posts from 3.2 mm to 2.8 mm, the hole size the
+  inserts' listing recommends.
+- Added four bosses inside the cup's rim for the cap screws, each with a 45° support
+  underneath so it prints without support material.
+- Modeled the top cap: four counterbored M2 screw holes into the bosses, a slot for the
+  power switch lever, and two holes joined by a groove on the underside for the
+  parachute's Kevlar cord.
+- Added three 2 mm vent holes around the cup wall, below the bosses, so the barometer
+  reads the outside air pressure.
 
-**Next:** Leave room for foam above and below the battery; model the top cap, wire
-slots and zip-tie holes; run Interference Detection; print an insert test piece and a
-test ring to check the fit in the tube.
+**Next:** Print all the parts, starting with an insert test piece to confirm the 2.8 mm
+holes; test-fit the cup in the rocket's body tube when the kit arrives; test-fit the
+boards, buzzer and battery on the printed sled.
 
 ---
 
