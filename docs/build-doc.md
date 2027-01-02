@@ -4,7 +4,7 @@ Newest entries at the top.
 
 ## 2027-01-01: First complete CAD of the CanSat
 
-![Exploded view of the complete CanSat CAD](images/2027-01-01_cansat-exploded.jpg)
+![Exploded view of the complete CanSat CAD](images/2027-01-01_cansat-exploded.JPG)
 
 - Added the battery bay to the sled and modeled the clamp that holds the LiPo down
   (`battery_clamp.SLDPRT`). The clamp is a flat bar across the battery's width, screwed
